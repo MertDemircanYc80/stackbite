@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Be my streak buddy on Stackbite</title>
+<meta name="description" content="A friend invited you to Stackbite: a calorie tracker that feels like a game, with a streak you grow together.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .code { font-weight: 900; font-size: 28px; letter-spacing: 2px; margin: 14px 0 0; }
+  .button.quiet { background: var(--panel); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="./"><img src="icon.png" alt="">Stackbite</a>
+  <nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+</header>
+<main>
+<section class="hero">
+  <h1>A friend wants a streak buddy.</h1>
+  <p>On Stackbite, a buddy flame grows on every day you both log a meal. You choose what your friend sees; weight is never shared.</p>
+  <p class="code" id="code" hidden></p>
+  <a class="button" id="open" href="./">Open in Stackbite</a>
+  <p style="font-size:15px;margin-top:14px">Don’t have the app yet? <a href="https://testflight.apple.com/join/mTPvmqJ7">Join the free iPhone beta</a>, then come back to this page, or type the code in Friends › Invite.</p>
+</section>
+</main>
+<footer>
+  <a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="mailto:stackbiteapp@gmail.com">Contact</a>
+  <p>© 2026 Mert Demircan Yuce. Stackbite is not medical advice.</p>
+</footer>
+</div>
+<script>
+  // The code is in the part after #, which browsers never send to a server.
+  var match = (location.hash || '').toUpperCase().match(/STACK-[A-Z0-9]{4}-[A-Z0-9]{4}/);
+  if (match) {
+    var code = document.getElementById('code');
+    code.textContent = match[0];
+    code.hidden = false;
+    document.getElementById('open').href = 'caloricraftclaude://friend/' + match[0];
+  }
+</script>
+</body>
+</html>
