@@ -3,47 +3,169 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stackbite</title>
-<meta name="description" content="Stackbite: log what you eat by stacking foods like stickers on a tray.">
+<title>Stackbite: calorie counting you play</title>
+<meta name="description" content="Stackbite is a calorie counter for iPhone that plays like a game: stack foods into meals, log with a squad of friends, and keep a streak that forgives a busy day.">
 <link rel="icon" href="icon.png">
-<!-- What WhatsApp, Messages and others show when the link is shared. -->
+<!-- Safari on iPhone offers the app at the top of the page. -->
+<meta name="apple-itunes-app" content="app-id=6824202724">
+<!-- What X, LinkedIn, Messages, WhatsApp and others show when the link is shared. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Stackbite">
-<meta property="og:title" content="Stackbite: calorie counting that plays like a game">
-<meta property="og:description" content="Tap foods onto a tray, drop one on another to make a meal, and keep your streak going. Free to try on iPhone.">
+<meta property="og:title" content="Stackbite: calorie counting you play">
+<meta property="og:description" content="Stack foods into meals, log with a squad of friends, and keep a streak that forgives a busy day. Free for 14 days on iPhone.">
 <meta property="og:url" content="https://stackbite.net/">
-<meta property="og:image" content="https://stackbite.net/icon.png">
+<meta property="og:image" content="https://stackbite.net/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stacky the burger next to the words: calorie counting you play">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+  .wrap.wide { max-width: 980px; }
+  .launch { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 24px; align-items: center; }
+  .launch h1 { font-size: clamp(36px, 6vw, 56px); letter-spacing: -1px; }
+  .store { display: inline-block; margin-top: 20px; line-height: 0; }
+  .store img { height: 54px; width: auto; }
+  .price { font-size: 15px !important; color: var(--muted); }
+  .phone { position: relative; justify-self: center; width: min(100%, 290px); }
+  .phone img.screen { display: block; width: 100%; height: auto; border: 3px solid #12302a; border-radius: 36px; box-shadow: 0 6px 0 #12302a; background: #12302a; }
+  .phone img.buddy { position: absolute; width: 46%; height: auto; left: -26%; bottom: -6%; }
+  .feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: center; margin-top: 44px; }
+  .feature h2 { border-top: 0; padding-top: 0; margin-top: 0; font-size: clamp(24px, 4vw, 32px); line-height: 1.1; }
+  .feature p { font-size: 17px; margin: 8px 0 0; }
+  .feature.flip .art { order: -1; }
+  .art { background: var(--mat); border: 2px solid var(--ink); border-radius: 24px; padding: 20px; display: grid; place-items: center; min-height: 240px; }
+  .pair { display: flex; gap: 8px; justify-content: center; align-items: flex-end; }
+  .pair img { width: 46%; max-width: 180px; height: auto; }
+  .board { width: 100%; max-width: 340px; background: var(--panel); border: 2px solid var(--ink); border-radius: 18px; padding: 12px 14px; }
+  .board .row { display: grid; grid-template-columns: 4.2em repeat(7, minmax(0, 1fr)); align-items: center; gap: 2px; font-size: 14px; font-weight: 700; }
+  .board .row + .row { margin-top: 4px; }
+  .board .days { color: var(--muted); font-size: 13px; text-align: center; }
+  .board svg { width: 100%; max-width: 26px; height: auto; display: block; margin: 0 auto; }
+  .quest { display: inline-block; margin-top: 10px; background: var(--yolk); color: #12302a; border: 2px solid #12302a; border-radius: 999px; padding: 2px 12px; font-weight: 900; font-size: 14px; }
+  .widgets { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .widget { width: min(150px, 36vw); aspect-ratio: 1; border-radius: 30px; border: 2px solid #12302a; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; font-weight: 900; }
+  .widget.paper { background: #fff; color: #12302a; }
+  .widget.ink { background: #12302a; color: #eef5f1; }
+  .widget b { font-size: clamp(28px, 8vw, 38px); line-height: 1; letter-spacing: -1px; }
+  .widget small { font-size: 14px; font-weight: 700; opacity: .8; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; padding: 0; list-style: none; }
+  .chips li { margin: 0; background: var(--panel); border: 2px solid var(--ink); border-radius: 999px; padding: 2px 12px; font-size: 14px; font-weight: 700; }
+  .end { margin-top: 48px; text-align: center; }
+  .end .store { margin-top: 14px; }
+  .faq dt { font-weight: 900; margin-top: 14px; }
+  .faq dd { margin: 4px 0 0; }
+  @media (max-width: 680px) {
+    .launch, .feature { grid-template-columns: minmax(0, 1fr); }
+    .feature.flip .art { order: 0; }
+    .phone { width: min(78%, 280px); margin-top: 8px; }
+    .phone img.buddy { left: -22%; }
+  }
+</style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap wide">
 <header class="top">
   <a class="brand" href="./"><img src="icon.png" alt="">Stackbite</a>
   <nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
 </header>
 <main>
 
-<section class="hero">
-  <h1>Build what you eat.</h1>
-  <p>Stackbite is a calorie tracker that feels like a game. Tap foods onto a tray, drop one on another to make a meal, and watch your day add up.</p>
-  <a class="button" href="https://testflight.apple.com/join/mTPvmqJ7">Join the free iPhone beta</a>
-  <p style="font-size:15px;margin-top:14px">Opens TestFlight, Apple's app for beta versions. Free while in beta; no account needed.</p>
+<section class="hero launch">
+  <div>
+    <h1>Calorie counting you play.</h1>
+    <p>Tap foods onto your tray, drop one on another to make a meal, and watch your day add up. Log with a squad of friends and keep a streak that forgives a busy day.</p>
+    <a class="store" href="https://apps.apple.com/app/id6824202724"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store"></a>
+    <p class="price">Free for 14 days, then $4.99 a month or $29.99 a year. For iPhone.</p>
+  </div>
+  <div class="phone">
+    <img class="screen" src="tray.jpg" alt="The Stackbite tray: an egg dropped on whole wheat bread, about to become a meal, with the drawer of foods below" width="804" height="1748">
+    <img class="buddy" src="stacky/wave.svg" alt="" width="240" height="240">
+  </div>
 </section>
-<video class="demo" src="demo.mp4" poster="demo-poster.jpg" autoplay muted loop playsinline controls aria-label="Stackbite in 15 seconds: tapping foods onto the tray, dropping egg on bread to make Egg Toast, and turning the tray over for macros"></video>
-<div class="cards">
-  <div class="card"><b>🍳 Drop one food on another</b>Egg on toast makes Egg Toast. 84 recipes to discover.</div>
-  <div class="card"><b>🍽️ Ate out? Estimate it</b>Pick the dish and the size; no weighing.</div>
-  <div class="card"><b>🔄 Macros on the back</b>Turn the tray over for protein, carbs, fat, steps and the last 30 days.</div>
-</div>
+
+<section class="feature">
+  <div>
+    <h2>Drop egg on toast. Get Egg Toast.</h2>
+    <p>Foods are stickers. Put one on another and they become a meal, with the calories added up for you. 84 recipes are waiting to be found.</p>
+    <p>500+ foods carry calories and macros checked against USDA FoodData Central and the Turkish national food database. Double the meat in a döner and see the +312 kcal.</p>
+  </div>
+  <div class="art"><img src="stacky/chef.svg" alt="Stacky the burger in a chef's hat" width="220" height="220"></div>
+</section>
+
+<section class="feature flip">
+  <div>
+    <h2>A squad, not a feed.</h2>
+    <p>Start a squad with 2 to 5 friends. One week board, a flame for each of you every day you log, and one quest a week to do together.</p>
+    <ul class="chips"><li>Green week</li><li>8k days</li><li>Breakfast club</li><li>Protein weekend</li><li>Weekend warrior</li></ul>
+    <p>Nobody is ranked. You choose what your squad sees, and your weight is never shared.</p>
+  </div>
+  <div class="art">
+    <div class="board" aria-label="A squad's week: a flame for each friend each day">
+      <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+        <symbol id="lit" viewBox="-1 0 26 29"><path d="M12 2c2 5 8 8 8 15a8 8 0 0 1-16 0c0-4 2-6 4-8 0 3 1 4 2 4 0-4 0-8 2-11z" fill="#FF7B54" stroke="#12302A" stroke-width="2" stroke-linejoin="round"/><path d="M12 13c1 3 4 4 4 8a4 4 0 0 1-8 0c0-2 1-3 2-4 0 1 1 2 1 2 0-2 0-4 1-6z" fill="#FFC62E"/></symbol>
+        <symbol id="ice" viewBox="-1 0 26 29"><path d="M12 2c2 5 8 8 8 15a8 8 0 0 1-16 0c0-4 2-6 4-8 0 3 1 4 2 4 0-4 0-8 2-11z" fill="#CFE8FF" stroke="#2A78D6" stroke-width="2" stroke-linejoin="round"/></symbol>
+        <symbol id="off" viewBox="-1 0 26 29"><path d="M12 2c2 5 8 8 8 15a8 8 0 0 1-16 0c0-4 2-6 4-8 0 3 1 4 2 4 0-4 0-8 2-11z" fill="none" stroke="#9AADA7" stroke-width="2" stroke-linejoin="round"/></symbol>
+      </svg>
+      <div class="row days"><span></span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+      <div class="row"><span>You</span><svg viewBox="-1 0 26 29"><use href="#lit"/></svg><svg viewBox="-1 0 26 29"><use href="#lit"/></svg><svg viewBox="-1 0 26 29"><use href="#lit"/></svg><svg viewBox="-1 0 26 29"><use href="#lit"/></svg><svg viewBox="-1 0 26 29"><use href="#off"/></svg><svg viewBox="-1 0 26 29"><use href="#off"/></svg><svg viewBox="-1 0 26 29"><use href="#off"/></svg></div>
+      <div class="row"><span>Ada</span><svg viewBox="-1 0 26 29"><use href="#lit"/></svg><svg viewBox="-1 0 26 29"><use href="#lit"/></svg><svg viewBox="-1 0 26 29"><use href="#ice"/></svg><svg viewBox="-1 0 26 29"><use href="#lit"/></svg><svg viewBox="-1 0 26 29"><use href="#off"/></svg><svg viewBox="-1 0 26 29"><use href="#off"/></svg><svg viewBox="-1 0 26 29"><use href="#off"/></svg></div>
+      <div class="row"><span>Leo</span><svg viewBox="-1 0 26 29"><use href="#lit"/></svg><svg viewBox="-1 0 26 29"><use href="#lit"/></svg><svg viewBox="-1 0 26 29"><use href="#lit"/></svg><svg viewBox="-1 0 26 29"><use href="#off"/></svg><svg viewBox="-1 0 26 29"><use href="#off"/></svg><svg viewBox="-1 0 26 29"><use href="#off"/></svg><svg viewBox="-1 0 26 29"><use href="#off"/></svg></div>
+      <div class="row"><span>Mia</span><svg viewBox="-1 0 26 29"><use href="#lit"/></svg><svg viewBox="-1 0 26 29"><use href="#lit"/></svg><svg viewBox="-1 0 26 29"><use href="#lit"/></svg><svg viewBox="-1 0 26 29"><use href="#lit"/></svg><svg viewBox="-1 0 26 29"><use href="#off"/></svg><svg viewBox="-1 0 26 29"><use href="#off"/></svg><svg viewBox="-1 0 26 29"><use href="#off"/></svg></div>
+      <span class="quest">This week: Green week</span>
+    </div>
+  </div>
+</section>
+
+<section class="feature">
+  <div>
+    <h2>A streak that forgives.</h2>
+    <p>Any day you log counts. A freeze turns a missed day into ice instead of breaking your run, and a day over your goal still counts.</p>
+    <p>Stacky, the burger, keeps an eye on your streak. He never judges what you eat; he only worries when you forget.</p>
+  </div>
+  <div class="art"><div class="pair"><img src="stacky/worried.svg" alt="Stacky, a little worried about the streak" width="240" height="240"><img src="stacky/frozen.svg" alt="Stacky frozen, for a day a freeze kept" width="240" height="240"></div></div>
+</section>
+
+<section class="feature flip">
+  <div>
+    <h2>Right on your home screen.</h2>
+    <p>Widgets for calories left, a calorie ring and your streak, on the home screen and the lock screen. White by day, deep green at night.</p>
+    <p>Steps come from Apple Health if you like, and a long walk can come off the day.</p>
+  </div>
+  <div class="art">
+    <div class="widgets" aria-label="Two Calories left widgets, by day and by night">
+      <div class="widget paper"><small>Calories left</small><b>1,584</b><small>of 2,100</small></div>
+      <div class="widget ink"><small>Calories left</small><b>312</b><small>of 2,100</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <img src="stacky/cheer.svg" alt="" width="140" height="140">
+  <h2 style="border-top:0;margin-top:4px">Start your streak today.</h2>
+  <a class="store" href="https://apps.apple.com/app/id6824202724"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store"></a>
+  <p class="price">Free for 14 days, then $4.99 a month or $29.99 a year. Cancel any time in Settings › Apple Account › Subscriptions.</p>
+</section>
+
+<h2>Questions</h2>
+<dl class="faq">
+  <dt>Do I need an account?</dt>
+  <dd>Yes. Your tray is saved to your account, so it follows you to a new phone. You can delete the account and its data any time in Settings.</dd>
+  <dt>Is there an Android version?</dt>
+  <dd>Not yet. Stackbite is for iPhone first; Android comes later.</dd>
+  <dt>Is it medical advice?</dt>
+  <dd>No. Stackbite is a tracking tool. Talk to a doctor or dietitian before changing how you eat.</dd>
+</dl>
+
 <h2>Your data</h2>
 <p>We do not sell your data, show ads or track you across other apps. Read the <a href="privacy.html">Privacy Policy</a> and, for Washington, Nevada and other states with consumer health data laws, the <a href="health-data.html">Consumer Health Data Privacy Policy</a>.</p>
 
 </main>
 <footer>
-  <a href="privacy.html">Privacy Policy</a><a href="health-data.html">Consumer Health Data Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="mailto:support@stackbite.net">Contact</a>
+  <a href="privacy.html">Privacy Policy</a><a href="health-data.html">Consumer Health Data Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="mailto:support@stackbite.net">Contact: support@stackbite.net</a>
   <p>© 2026 Mert Demircan Yuce. Stackbite is not medical advice.</p>
 </footer>
 </div>
